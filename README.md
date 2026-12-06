@@ -1,214 +1,208 @@
-## 🚀 Sensy-One S1 Pro Multi Sense
+<a href="https://sensy-one.com/products/s1-pro-multi-sense-1"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/logo-dark.svg"><img alt="Sensy-One" src=".github/logo-light.svg" height="40"></picture></a>
 
-The all-in-one presence and environmental sensor for Homey Pro and Home Assistant.
+# S1 Pro (WiFi)
 
-![Sensy-One Banner](https://github.com/sensy-one/S1-Pro-Multi-Sense/blob/main/assets/images/S1_Pro_Multi_Sense.jpg)
+[![Firmware](https://img.shields.io/github/v/release/sensy-one/S1-Pro-Multi-Sense?style=for-the-badge&label=firmware&color=2EA44F)](https://github.com/sensy-one/S1-Pro-Multi-Sense/releases/latest) [![Home Assistant](https://img.shields.io/badge/Home%20Assistant-ESPHome-18BCF2?style=for-the-badge&logo=homeassistant&logoColor=white)](#get-started) [![Homey Pro](https://img.shields.io/badge/Homey%20Pro-app-7B61FF?style=for-the-badge)](https://homey.app/a/com.sensy-one/) [![Discord](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv9%2Finvites%2FTB78Wprn66%3Fwith_counts%3Dtrue&query=%24.approximate_member_count&suffix=%20members&label=Discord&logo=discord&logoColor=white&color=5865F2&style=for-the-badge)](https://discord.com/invite/TB78Wprn66)
 
-S1 Pro combines presence detection, air-quality monitoring and ambient light sensing in one compact device. It connects locally to Homey Pro or Home Assistant through ESPHome. [Explore on YouTube](https://www.youtube.com/watch?v=s2bCj49uFjw)
+## Welcome
 
-## ✨ Standout Specs
+<p align="center"><img src="https://sensy-one.com/cdn/shop/files/S1Pro_orbit_case_front_view.png?width=600" alt="S1 Pro (WiFi)" width="220"></p>
 
-**Local smart home integration**
+The S1 Pro (WiFi) sees where people are in a room and how the air in it is doing. Create lighting that responds to where you are and ventilation that reacts to your room's readings. It connects locally to Home Assistant and Homey Pro. For a Zigbee network, see the [S1 Pro (Zigbee)](https://github.com/sensy-one/S1-Pro-Multi-Sense-Zigbee) repository.
 
-Connect S1 Pro to Homey Pro or Home Assistant over your local network using ESPHome. Follow [Getting Started](#-getting-started) to set up your connection and add the sensor.
+This repository holds the firmware and the setup guide. For specifications, see the [product page](https://sensy-one.com/products/s1-pro-multi-sense-1).
 
-**Powered by ESP32-C3**
+## Get started
 
-At its core, the S1 Pro uses the ESP32-C3-MINI-1-N4 module — offering reliable Wi-Fi and Bluetooth Low Energy, low power consumption, and support for ESPHome, Homey Pro and Home Assistant.
+### What you need
 
-**Flexible USB-C power configuration (add-on)**
+- A 5 V USB-C power supply and a USB-C cable.
+- A 2.4 GHz Wi-Fi network and its password.
+- A phone or computer with Wi-Fi, to set up the connection.
+- Home Assistant with the ESPHome integration, or Homey Pro with the [SENSY-ONE app](https://homey.app/a/com.sensy-one/).
+- The sensor and your Home Assistant or Homey Pro on the same local network.
 
-The S1 Pro includes a built-in, downward-facing USB-C port for standard mounting.
-For added flexibility, two optional modules connect via the rear Mezzanine connector:
-a male USB-C plug for direct connection to a wall adapter without cables, and a female USB-C port for placing the sensor upright, where bottom access isn't practical.
+### 1. Power on
 
-**Modular mounting options**
+1. Place the S1 Pro where you want to use it, facing the area you want to cover.
+2. Connect it to the 5 V USB-C power supply.
+3. Wait until the LED breathes purple. The sensor is waiting to be set up. It keeps breathing purple until Home Assistant or Homey Pro connects to it for the first time.
 
-The S1 Pro supports two optional mounting adapters for flexible placement:
-a ball mount for precise positioning in 90-degree corners, and a standard ball mount for clean, low-profile installation on any surface.
+### 2. Connect to your network
 
-**Precision-engineered enclosure**
+1. On your phone or computer, open the Wi-Fi settings and join the network **I am Sensy!**. It has no password.
+2. The setup page opens by itself. If it does not, open `http://192.168.4.1` in your browser.
+3. Select your 2.4 GHz network, enter the password and select **Save**.
+4. Wait until **I am Sensy!** disappears. The sensor has now joined your network. Your phone or computer goes back to its usual Wi-Fi; if it does not, reconnect it.
 
-The custom case is optimized for minimal interference with mmWave signals and maximum airflow across the sensors — ensuring accurate environmental readings and efficient cooling to extend component lifespan. Printed on a Formlabs Form 4 resin printer, the enclosure features a smooth, professional finish with no visible layer lines, and measures just 50 mm high, 35 mm wide, and 25 mm deep.
+A new sensor opens **I am Sensy!** straight away. If the sensor cannot reach its saved network for 1 minute, it opens **I am Sensy!** again, so you can enter new details.
 
-**Advanced mmWave presence sensing**
+If **I am Sensy!** never appears, the sensor is probably already connected to a network. Look for it in Home Assistant or in your router's list of connected devices.
 
-Powered by the Hi-Link LD2450 radar module, the S1 Pro tracks up to three targets simultaneously, including their position, speed, and movement in real time.
-It features a 120° field of view, 70° vertical coverage, and up to 6 meters range, with updates every 30 ms for smooth, accurate presence detection.
+<details>
+<summary>Optional: Set up Wi-Fi over Bluetooth or USB</summary>
 
-**BLE Presence & Proximity**
+You can also give the sensor your Wi-Fi details with Improv, instead of the **I am Sensy!** network.
 
-The S1 Pro supports Bluetooth-based presence and proximity detection, with seamless integration into platforms like Bermuda. This enables accurate room-level tracking of smartphones, wearables, and tags!
+From Home Assistant over Bluetooth. Your Home Assistant needs Bluetooth or a Bluetooth proxy:
 
-> Note: This feature is temporarily disabled due to performance issues. We’re actively working on stabilizing it.
+1. Power on the sensor near your Home Assistant.
+2. In Home Assistant, go to **Settings > Devices & services**.
+3. Under **Discovered**, find **Improv via BLE** and select **Add**.
+4. Select your 2.4 GHz network, enter the password and confirm.
 
-**Customizable detection zones**
+From a phone or computer over Bluetooth:
 
-Define up to 3 detection zones, plus 1 exclusion zone to ignore movement from devices like fans or 3D printers.
-Each zone includes adjustable presence delay and motion threshold settings, and reports zone-specific data such as target count, occupancy status, and movement activity.
+1. Open [improv-wifi.com](https://www.improv-wifi.com/) in Chrome or Edge and start the Bluetooth LE connection.
+2. Select the sensor in the list, then enter your 2.4 GHz network and password.
 
-**Full-color status LED**
+From a computer over USB:
 
-A bright WS2812B RGB LED on the back of the PCB projects light onto the wall, ideal for alerts, presence indication, or ambient effects.
+1. Connect the S1 Pro to your computer with a USB-C data cable. Some cables only charge.
+2. Open [ESPHome Web](https://web.esphome.io/) in Chrome or Edge, select **Connect** and choose the serial port of the sensor.
+3. Follow the Wi-Fi prompt.
 
-In Homey, use the sensor's LED Flow cards to set power, colour and brightness. In Home Assistant, use its light entity.
+</details>
 
-**Built-in buzzer**
+### 3. Add to Home Assistant
 
-The integrated Huaneng MLT-8530 buzzer delivers clear audio alerts at 80–90 dB and 2.7 kHz, perfect for notifications, warnings, or presence feedback. In Homey, use the buzzer Flow cards; in Home Assistant, use its switch.
+1. In Home Assistant, go to **Settings > Devices & services**.
+2. Under **Discovered**, find the ESPHome device named **S1 Pro Multi Sense** followed by six characters from its MAC address, and select **Add**.
+3. Confirm. Home Assistant does not ask for an encryption key, because the firmware does not use one.
+4. Choose an area for the sensor and select **Finish**.
+5. The LED lights up pink for 2 seconds and then switches off. This happens only on the first connection. Setup is complete.
 
-**Comprehensive environmental monitoring**
+If the sensor is not discovered, select **Add integration**, choose **ESPHome** and enter the sensor's IP address. You find the IP address in your router's list of connected devices.
 
-Equipped with the advanced Bosch BME688 sensor, the S1 Pro delivers real-time insights into your indoor environment. It measures CO₂ equivalent, gas resistance, IAQ (Indoor Air Quality), VOC equivalent, humidity, temperature, and air pressure — giving you a complete picture of air quality and comfort in your space.
+### 4. Add to Homey Pro
 
-**High-precision CO₂ sensing (add-on)**
+1. Install the [SENSY-ONE app](https://homey.app/a/com.sensy-one/) on your Homey Pro.
+2. Make sure the S1 Pro and Homey Pro are on the same local network.
+3. In the Homey app, go to **Devices**, select **+** and choose **SENSY-ONE**, then **S1 Pro**.
+4. Select your sensor in the list and finish pairing.
+5. The LED lights up pink for 2 seconds and then switches off. This happens only on the first connection. Setup is complete.
 
-For even more accurate measurements, the S1 Pro supports an optional Sensirion SCD40 module.
-This add-on measures CO₂, humidity, and temperature with higher precision, and connects directly to the main PCB via a Molex Mezzanine connector — no soldering required.
+You can now use presence, room readings, the LED and the buzzer in Flows.
 
-The SCD40 add-on entities are disabled by default in Home Assistant, including the calibration buttons and temperature offset. If the add-on is installed, enable its entities on the S1 Pro device page. Home Assistant preserves existing enabled/disabled settings and may restore them after a device is removed and added again, so disable unused SCD40 entities manually if needed. The built-in BME688 entities remain enabled; IAQ Classification reports `unknown` until a valid IAQ measurement is available.
+### 5. Draw your zones
 
-**Ambient light and UV sensing**
+The S1 Pro has three detection zones and one exclusion zone. Each detection zone reports its own presence, movement and target count, so your desk, sofa or bed can each trigger their own automations. Use the exclusion zone for things that move on their own, such as a fan or a curtain. The sensor ignores everything inside it.
 
-Earlier S1 Pro units use the Lite-On LTR-390UV with illuminance (Lux) and UV index (UVI); newer units use the LTR-F216A with illuminance only. At startup, the firmware reads the sensor's full PART_ID at I²C address 0x53, register 0x06. UVI is exposed only for the documented LTR390 ID (0xB2); the LTR-F216A (0xB1), an unrecognized ID, or a failed read hides UVI and disables UV sampling. The existing lux calculation, calibration, entity names, and IDs are preserved. The UV-offset control is unchanged.
+In Home Assistant, use the [Zone Editor](https://github.com/sensy-one/home-assistant-addons). In the add-on store it is listed as **S1 Zone editor**. This is the same tool. The add-on needs Home Assistant OS or a Supervised install, and at least one floor in Home Assistant. Create floors under **Settings > Areas, labels & zones**.
 
-If Home Assistant already registered a UVI entity on a unit without UV hardware, that old entry may remain unavailable after updating. Disable that entry once in Home Assistant; newly discovered units without UV hardware will not offer a UVI entity.
+Install the Zone Editor:
 
-## 📍 Best Placement Practices
+1. Open [Add the Sensy-One add-on repository to Home Assistant](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fsensy-one%2Fhome-assistant-addons) and confirm, or add it by hand:
+   1. In Home Assistant, go to **Settings > Add-ons > Add-on Store**.
+   2. Open the menu (three dots, top right), select **Repositories**, add `https://github.com/sensy-one/home-assistant-addons` and close the dialog.
+2. Find **S1 Zone editor** in the **Sensy One Add-ons** section and select **Install**.
+3. Select **Start** and turn on **Show in sidebar**.
 
-To get the most accurate presence and environmental readings, it's important to place the S1 Pro correctly.
+Draw the zones:
 
-**Recommended mounting height:**
-- 1.25 to 1.50 meters from the floor (typical seated/standing person height).
-- Higher is possible — just tilt the sensor downward to cover the detection area.
+1. Open **S1 Zone editor** from the sidebar, open the **Device** list and select your S1 Pro. Your S1 Pro is listed automatically. **Live Targets** shows the people it detects right now.
+2. Select **Zone 1**, **Zone 2**, **Zone 3** or **Exclusion Zone**.
+3. Click on the map to add points, up to eight per zone. Drag a point to move it, click an edge to add a point, and right-click a point to remove it. A zone needs at least three points to work.
+4. Select **Save**. The zones are written to the sensor, so they keep working after a restart and when the Zone Editor is closed.
+5. Walk through the room and check the result in **Live Targets**. Your zones are active.
 
-**Placement tips:**
-- Ensure a clear line of sight to the monitored area — walls, plants, or furniture can reduce accuracy.
-- Avoid placing near large metal objects (like fridges, pipes, or servers), as they can reflect mmWave signals.
-- Avoid direct airflow from HVAC vents or fans to keep air quality readings stable
-- Mount away from heat sources to prevent temperature distortion
+If left and right look swapped in the Zone Editor, turn on **RADAR | Flip Y Axis** on the device page in Home Assistant.
 
-## ⚡ Getting Started
+<details>
+<summary>Optional: Run the Zone Editor in Docker</summary>
 
-### Connect to your network
+If your Home Assistant runs without add-ons, for example Home Assistant Container, run the Zone Editor as a Docker container instead. Follow the Docker steps in the [Zone Editor](https://github.com/sensy-one/home-assistant-addons) repository, then open `http://<docker-host-ip>:8099` in your browser.
 
-Power S1 Pro with a 5 V USB-C supply. On first setup, connect to its **I am Sensy!** Wi-Fi access point, open `http://192.168.4.1`, and save your 2.4 GHz Wi-Fi credentials.
+</details>
 
-BLE Improv is currently disabled; use the access point for setup.
+On Homey Pro, draw your zones in the SENSY-ONE app:
 
-### Add to Homey Pro
+1. In the Homey app, go to **Settings > Apps > SENSY-ONE > App settings**.
+2. Select your S1 Pro.
+3. Draw your detection zones and the exclusion zone, then save. Your zones are active.
 
-1. Install the [SENSY-ONE app](https://homey.app/en-nl/app/com.sensy-one/SENSY-ONE/test/).
-2. Make sure S1 Pro and Homey Pro are on the same local network.
-3. In Homey, select **Devices → + → SENSY-ONE → S1 Pro**, then choose your sensor.
+### Optional steps
 
-Measurements are available in Flows and Insights. Home Assistant is not required. The app is under review and can already be installed through the test link above.
+<details>
+<summary>Optional: Set up the CO₂ add-on</summary>
 
-### Add to Home Assistant
+Only if you fitted the [S1-E1 CO₂ Add-on](https://sensy-one.com/products/s1-pro-co-add-on-1).
 
-Once connected to your network, S1 Pro appears under **Settings → Devices & services**. Select the discovered ESPHome device and complete the setup.
+These steps are for Home Assistant.
 
-## 🎛 Adjusting Sensor Offsets
+1. In Home Assistant, go to **Settings > Devices & services > ESPHome** and select the S1 Pro.
+2. The CO₂ entities are disabled until you turn them on, so they are hidden. Select **+N entities not shown** to list them.
+3. Select **SCD40 CO₂ Concentration**, open its settings (cog icon), turn on **Enabled** and select **Update**.
+4. Repeat for **SCD40 Temperature** and **SCD40 Humidity**, and if you want them, **SCD40 Temp Offset**, **SCD40 | Forced Calibration** and **SCD40 | Factory Reset**.
+5. Wait for Home Assistant to reload the entities. Readings appear within 1 minute.
 
-Compare readings with a trusted reference after the sensor has warmed up.
+Automatic CO₂ self-calibration is off, so the baseline does not drift in a room that rarely gets fresh air. To calibrate by hand:
 
-- **Homey Pro:** open the sensor's advanced settings to adjust BME688/SCD40 temperature offsets and lux correction.
-- **Home Assistant:** adjust the temperature, lux or UV-index offset entities on the device page. UV index is not exposed in Homey.
+1. Put the sensor in fresh outdoor air.
+2. Wait until the reading settles.
+3. Select **SCD40 | Forced Calibration**. The firmware sets the reading to 426 ppm.
 
-## 🌬 CO₂ Calibration (SCD40 Add-on)
+</details>
 
-In Homey, use the SCD40 calibration control in the sensor's advanced settings and follow its instructions.
+## Firmware updates
 
-**In Home Assistant:**
-- Place the sensor in fresh outdoor air.
-- In Home Assistant, click Forced Calibration on the S1 Pro.
-- The sensor will set a new baseline of 425 ppm (current global outdoor CO₂ level).
+> [!WARNING]
+> Keep the S1 Pro (WiFi) powered until it has restarted on the new firmware.
 
-> Tip: Only perform this when you're confident the air is clean and stable. (The BME688 calibrates itself automatically — no user action required.)
+New firmware is published on the [Releases page](https://github.com/sensy-one/S1-Pro-Multi-Sense/releases). An update in Home Assistant or from the web page keeps your settings and zones. On Homey Pro, use **Optional: Update by hand from the web page** under [Other ways to update](#other-ways-to-update).
 
-## 🧭 Get in the Zone
+### Update in Home Assistant
 
-The S1 Pro now supports up to 3 detection zones and 1 exclusion zone — all configurable as custom polygons with up to 8 points each.
+The S1 Pro checks GitHub for a new release every 6 hours, so it needs internet access.
 
-### Homey Pro
+1. When an update is available, Home Assistant shows it under **Settings > Updates** and on the device page as **ESP32 | Firmware Update**.
+2. Select the update and then **Install**. Nothing is installed until you do.
+3. Wait until the sensor restarts. **ESP32 | Firmware Update** on the device page now shows the new version. Your settings and zones are kept.
 
-Open **Settings → Apps → SENSY-ONE → App settings** in Homey. Select your sensor, draw the zones and save. Presence and target-count readings appear for each configured detection zone.
+### Other ways to update
 
-### Home Assistant
+<details>
+<summary>Optional: Update by hand from the web page</summary>
 
-> Note: A new and improved Zone Editor Add-on for Home Assistant is now available!
-You can find it [here](https://github.com/sensy-one/home-assistant-addons) and follow the installation guide. The steps below describe the manual (legacy) method, which you can still use if you prefer.
+On Homey Pro, use this.
 
-**How to use the Zone Editor**
-- Download the [zone_editor.html](https://github.com/sensy-one/S1-Pro-Multi-Sense/tree/main/assets/config) file.
-- Open the Zone Editor on a desktop computer using any modern browser (Chrome, Edge, Firefox, Safari).
-- In the Zone Editor, enter the IP address of your S1 Pro sensor (the same one you see in Home Assistant).
-- Select which zone you want to configure (Zone 1, Zone 2, Zone 3, or Exclusion).
-- Click directly on the radar canvas to place up to 8 points and draw the shape of your zone.
-- Save your configuration — it will be applied immediately to your device.
+1. Download the file ending in `.firmware.ota.bin` from the [latest release](https://github.com/sensy-one/S1-Pro-Multi-Sense/releases/latest).
+2. Open the sensor's web page: in Home Assistant, go to **Settings > Devices & services > ESPHome**, select the S1 Pro and select **Visit**, or open `http://<sensor-ip>` in your browser.
+3. Under **OTA Update**, choose the file and select **Update**.
+4. Wait until the sensor restarts. If the page stops responding, refresh it. In Home Assistant, **ESP32 | Firmware Update** on the device page now shows the new version.
 
-> Note: Make sure your desktop is connected to the same network as your Home Assistant / Sensor.
+</details>
 
-> Tip: If you run into trouble, you can always have a look at the [YouTube video](https://www.youtube.com/watch?v=raLACrPG8EM) for guidance.
+<details>
+<summary>Optional: Update with ESPHome Device Builder</summary>
 
-## 📊 Home Assistant: Plotly Graph Card
+If you manage your devices in ESPHome Device Builder.
 
-Visualize live presence data from the S1 Pro directly in your Home Assistant dashboard.  
-The Plotly Graph Card shows an interactive view of target positions, movement speed, and your defined zones — giving you instant insight into room activity.
+1. Open ESPHome Device Builder. The S1 Pro shows up as discovered.
+2. Select **Adopt** and confirm. The full configuration from this repository is copied into your Device Builder.
+3. To update, select **Install** on the S1 Pro and choose **Wirelessly**.
 
-**Install HACS and the Plotly Graph Card**
-- If you haven’t already installed HACS, follow the [Official instructions](https://www.hacs.xyz/docs/use/download/download/).
-- Once installed, open HACS from the sidebar in Home Assistant.  
-- Go to Frontend, search for Plotly Graph Card, and click Download. 
-- Refresh your browser after installation.
+</details>
 
-**Add a Custom Plotly Graph Card**
-- Go to your Home Assistant dashboard and click Edit Dashboard.
-- Select Add Card, then choose Plotly Graph Card. 
-- Click Show Code Editor to open the YAML editor.
-- Copy and paste the custom configuration from the [Git repository](https://github.com/sensy-one/S1-Pro-Multi-Sense/blob/main/assets/config/plotly_chart.yaml) into the editor.
+<details>
+<summary>Optional: Recover or update over USB</summary>
 
-**Replace the Placeholder IDs**
-- In the YAML config, look for any replace_me placeholders.
-- Replace them with your device name, for example: s1_pro_multi_sense_4048c4.
-- If you renamed the device (for example to living_room), use that instead.
+Use this if the sensor no longer starts or cannot be reached over Wi-Fi.
 
-> Tip: Use Ctrl+F (Windows) or Cmd+F (Mac) to quickly find and replace all instances.
-> Note: Seeing "Visual editor not supported"? That’s normal for custom cards — you can safely ignore it.
+1. Download the file ending in `.firmware.factory.bin` from the [latest release](https://github.com/sensy-one/S1-Pro-Multi-Sense/releases/latest).
+2. Connect the S1 Pro to your computer with a USB-C data cable. Some cables only charge.
+3. Open [ESPHome Web](https://web.esphome.io/) in Chrome or Edge, select **Connect** and choose the serial port of the sensor.
+4. Select **Install**, choose the `.firmware.factory.bin` file and wait until it finishes.
+5. Disconnect the USB-C data cable and connect the S1 Pro to its 5 V USB-C power supply again. If it does not rejoin your Wi-Fi, set up Wi-Fi again as in [step 2](#2-connect-to-your-network).
 
-## 🔄 Firmware on the Fly
+You do not need an ESPHome setup for this. ESPHome Web is only used to write the file.
 
-Keep your S1 Pro up to date with regular OTA updates.  
-We continuously improve performance and add new features to keep your device reliable and future-ready.
+</details>
 
-**Install OTA Updates**
-- Download the latest OTA firmware from the [releases](https://github.com/sensy-one/S1-Pro-Multi-Sense/releases).
-- Open the sensor's local IP address in your browser. In Home Assistant, you can also use **Visit** on its ESPHome device page.
-- Scroll down to OTA Update, choose the firmware file, and click Update.
+---
 
-> Tip: If the page times out during upload, just refresh the page or try again.
+Questions or ideas? Join the community on Discord or open an [issue](../../issues).
 
-## 🔧 Troubleshooting
+[![Join our Discord](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv9%2Finvites%2FTB78Wprn66%3Fwith_counts%3Dtrue&query=%24.approximate_member_count&suffix=%20members&label=Join%20our%20Discord&logo=discord&logoColor=white&color=5865F2&style=for-the-badge)](https://discord.com/invite/TB78Wprn66)
 
-**Not found in Homey?** Check that the sensor and Homey Pro are on the same local network and that mDNS discovery is allowed.
-
-If your sensor isn’t behaving as expected, a factory reset can help you start fresh.
-
-**Install Factory Firmware**
-- Download the latest factory firmware from the [releases](https://github.com/sensy-one/S1-Pro-Multi-Sense/releases).
-- Connect the sensor to your computer using a USB-C cable. 
-- Open the [ESPHome web wizard](https://web.esphome.io/?dashboard_wizard).
-- Click Connect and select the correct COM port.  
-- Choose Install, select the firmware file you downloaded, and click Install again.
-
-> Note: Only the bottom-facing USB-C port supports data transfer.
-
-## 💬 Let's Connect
-
-Your feedback helps us improve. Whether you’ve found a bug, need help, or want to suggest a feature — we’re listening.
-
-**Discord:**
-- Join the community and get support on our [Discord server](https://discord.gg/TB78Wprn66).
-
-**GitHub Issues:**  
-- Found a bug or have a suggestion? Report it on our [GitHub issues page](https://github.com/sensy-one/S1-Pro-Multi-Sense/issues).
+[sensy-one.com](https://sensy-one.com) · [Licence](LICENSE)
