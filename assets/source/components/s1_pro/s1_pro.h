@@ -84,6 +84,7 @@ class LD2450 : public Component, public uart::UARTDevice {
   }
 
  public:
+  // Set from codegen (sensor.py); all 15 are required in the schema.
   sensor::Sensor *target1_x, *target1_y, *target1_angle, *target1_speed, *target1_distance;
   sensor::Sensor *target2_x, *target2_y, *target2_angle, *target2_speed, *target2_distance;
   sensor::Sensor *target3_x, *target3_y, *target3_angle, *target3_speed, *target3_distance;
@@ -112,24 +113,6 @@ class LD2450 : public Component, public uart::UARTDevice {
 
 inline LD2450::LD2450()
     : Component(), uart::UARTDevice() {
-  target1_x        = new sensor::Sensor();
-  target1_y        = new sensor::Sensor();
-  target1_angle    = new sensor::Sensor();
-  target1_speed    = new sensor::Sensor();
-  target1_distance = new sensor::Sensor();
-
-  target2_x        = new sensor::Sensor();
-  target2_y        = new sensor::Sensor();
-  target2_angle    = new sensor::Sensor();
-  target2_speed    = new sensor::Sensor();
-  target2_distance = new sensor::Sensor();
-
-  target3_x        = new sensor::Sensor();
-  target3_y        = new sensor::Sensor();
-  target3_angle    = new sensor::Sensor();
-  target3_speed    = new sensor::Sensor();
-  target3_distance = new sensor::Sensor();
-
   bluetooth_state_ = new text_sensor::TextSensor();
   target1_state    = new text_sensor::TextSensor();
   target2_state    = new text_sensor::TextSensor();

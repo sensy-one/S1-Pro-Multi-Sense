@@ -66,7 +66,9 @@ async def to_code(config):
     await uart.register_uart_device(var, config)
 
     for key in SENSOR_KEYS:
-        await sensor.register_sensor(getattr(var, key), config[key])
+        # ESPHome 2026.12+ only registers sensors that codegen allocated.
+        sens = await sensor.new_sensor(config[key])
+        cg.add(cg.RawStatement(f"{var}->{key} = {sens};"))
 
     dr = await cg.get_variable(config[CONF_DETECTION_RANGE])
     cg.add(var.set_detection_range(dr))
