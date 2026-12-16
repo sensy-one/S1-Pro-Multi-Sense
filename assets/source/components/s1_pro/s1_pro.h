@@ -113,9 +113,6 @@ class LD2450 : public Component, public uart::UARTDevice {
 
 inline LD2450::LD2450()
     : Component(), uart::UARTDevice() {
-
-
-
   bluetooth_state_ = new text_sensor::TextSensor();
   target1_state    = new text_sensor::TextSensor();
   target2_state    = new text_sensor::TextSensor();
